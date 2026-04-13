@@ -13,7 +13,7 @@
 * An issue is moved to the **In progress** column when:
   * It has at least one assignee
   * A development branch has been created for it
-*For larger or more complex tasks, the assignee should create sub-issues (linked to the main issue) and is responsible for defining, maintaining, and closing these sub-issues
+*For larger or more complex tasks, the assignee should create sub-issues (linked to the main issue) and is responsible for defining, maintaining and closing these sub-issues
 * When the implementation is finished and a pull request (PR) is opened, the issue is moved to the **In review** column, but it stays open.
 * There should be a commit or PR with `closes #<issueID> - <Issue title>` so that the issue is automatically closed when the PR is merged into the default branch (`main`).
 * After the PR is merged into `main`, the issue is considered done and moved to the **Done** column.
@@ -53,7 +53,7 @@
 ### Pull Request Workflow
 
 * Each branch is merged via a pull request to its target branch (`frontend`, `backend`, or `main`).
-  * Mergein feature or bug branches witoh other feature or bug branches is done in special or specific circumstances (e.g. new issue created that needs work from both branches but not ready for the `backend` or `frontend` branch) 
+  * Merging feature or bug branches with other feature or bug branches is done in special or specific circumstances (e.g. new issue created that needs work from both branches but not ready for the `backend` or `frontend` branch) 
 * A PR must contain:
   * Short, clear description of what was done
   * Reference to the related issue or a commit referencing the related issue in its branch (`Closes #<issueID> - <Issue short title>`)
