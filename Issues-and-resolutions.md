@@ -12,12 +12,3 @@ The next problem we encountered is that the Rijeka Plus REST API returns a JSON 
 # Problems in other (non-coding) activities
 
 ### Early team coordination issues
-
-During the first two weeks of the project we had noticeable difficulties in aligning as a team.  
-This was especially visible in the way we used GitHub: issues were created late or without clear descriptions, branches were not consistently linked to issues, and milestones were not used in a structured way.  
-
-Because of this, some tasks were started without a shared understanding of priorities or responsibilities, and we occasionally lost track of who was doing what and by when.  
-In retrospect, we started coding too quickly, before we had agreed on a simple workflow for issues, branches, and deadlines.  
-
-These problems led us to explicitly define our GitHub processes (issue workflow, milestones, branching rules)  
-As a result, our non-coding activities (planning, communication, tracking work) have become more organized, and we expect fewer misunderstandings in the next iterations of the project.
