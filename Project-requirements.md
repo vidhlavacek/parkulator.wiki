@@ -3,6 +3,11 @@ Parkulator is a mobile application for finding available parking spots near a de
 
 Parkulator is intended to be used by people who live in or are visiting Rijeka. Its purpose is to help users easily and quickly find a parking spot near their desired location in the city, reducing the time spent searching for parking and unnecessary driving around. The main task of the application is to locate available parking lots near a user-specified destination and present them in a clear and convenient way.
 
+# Work Breakdown Structure (WBS)
+The project is organized using a Work Breakdown Structure (WBS) to divide the project into smaller manageable components. The WBS provides a high-level decomposition of all major tasks.
+![PERT diagram](Pictures/PERT.png)
+
+
 # Project Requirements
 
 ## Functional Requirements
