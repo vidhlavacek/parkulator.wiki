@@ -23,8 +23,8 @@ Main entities:
 - History (user_id, parking_id, timestamp)
 
 Relationships:
-- One User → Many Favorites
-- One User → Many History entries
+- One User -> Many Favorites
+- One User -> Many History entries
 
 
 # API Structure
