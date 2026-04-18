@@ -6,7 +6,7 @@ Parkulator is intended to be used by people who live in or are visiting Rijeka. 
 # Work Breakdown Structure (WBS)
 The project is organized using a Work Breakdown Structure (WBS) to divide the project into smaller manageable components. The WBS provides a high-level decomposition of all major tasks.
 
-<img width="1800" height="900" alt="WBS(2)" src="https://github.com/user-attachments/assets/b0075fac-e87c-45ff-821c-8a46ab62b388" />
+<img width="1000" height="700" alt="WBS(2)" src="https://github.com/user-attachments/assets/b0075fac-e87c-45ff-821c-8a46ab62b388" />
 
 
 # PERT Diagram
