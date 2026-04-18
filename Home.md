@@ -1,3 +1,20 @@
-### Parkulator ###
+# Parkulator
 
- Mobile application Parkulator is an app for finding parking spots in Rijeka, Croatia. The idea is to find a best parking spot in Rijeka based on the location where you're going. The app will find parkings in a radius around that location and list available ones. Available parkings are listed in order of internal "grade" based on price, distance from location and number of spots available. ...
+**Parkulator** is a mobile application for finding parking spots in **Rijeka**.
+
+
+## Overview
+
+The main idea is to help users find the best parking option based on the location they are heading to.
+After entering a destination address, **Parkulator** searches for available parking locations within a defined radius and displays them in a ranked list.
+
+
+## How It Works
+
+Parking options are sorted using an internal rating system based on:
+* **price**
+* **type** of parking lot
+* **distance** from the destination
+* number of **available parking spots**
+
+This allows users to quickly find the most optimal parking solution without manually comparing all options.
