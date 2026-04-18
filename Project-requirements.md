@@ -27,6 +27,53 @@ Parkulator is intended to be used by people who live in or are visiting Rijeka. 
 - FR-1.5.3 The application shows the price.
 - FR-1.5.4 The application shows the type of parking.
 
+**FR-1.6 Parking Ranking (Grade Calculation)**
+- FR-1.6.1 The application calculates a ranking score (grade) for each parking lot.
+- FR-1.6.2 The application ensures that parking lots are sorted in descending order based on this score.
+- FR-1.6.3 The application ensures that the ranking score is based on three factors:
+  - distance from the destination
+  - hourly parking price
+  - availability of parking spots
+- FR-1.6.4 The application ensures that each factor is a value between 0 and 1 before calculation.
+
+##### FR-1.6.5 Ranking Formula
+- score (grade) = (W1 × DistanceScore) + (W2 × PriceScore) + (W3 × AvailabilityScore)
+  - DistanceScore - higher when closer
+  - PriceScore - higher when cheaper
+  - AvailabilityScore - higher when more spots are free 
+
+##### FR-1.6.6 Weights
+- W1 (Distance) = 0.4  
+- W2 (Price) = 0.3  
+- W3 (Availability) = 0.3 
+
+##### FR-1.6.7 Score Definitions
+*DistanceScore*
+- Represents how close the parking lot is to the destination.
+- Calculated from the distance in meters between user location and parking lot.
+- Closer parking = higher score.
+- Value between 0 and 1.
+
+*PriceScore*
+- Represents how expensive the parking is per hour.
+- Lower price = higher score.
+- Value between 0 and 1 based on min/max price in dataset.
+
+*AvailabilityScore*
+- Represents how many free parking spots are available.
+- More available spots = higher score.
+- Based on percentage of free spaces.
+
+**FR-1.7 User Location**
+- FR-1.7.1 The application retrieves the user’s current geographic location.
+- FR-1.7.2 The application requests permission to access device location services.
+- FR-1.7.3 The application uses the user’s location as a reference point for parking search.
+
+**FR-1.8 Geocoding**
+- FR-1.8.1 The application converts an entered address into geographic coordinates (latitude and longitude).
+- FR-1.8.2 The application uses the coordinates as input for parking search.
+- FR-1.8.3 The application handles cases where the address cannot be resolved.
+
 
 ### FR-2 Authentication and User Account
 
