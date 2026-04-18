@@ -5,7 +5,14 @@ Parkulator is intended to be used by people who live in or are visiting Rijeka. 
 
 # Work Breakdown Structure (WBS)
 The project is organized using a Work Breakdown Structure (WBS) to divide the project into smaller manageable components. The WBS provides a high-level decomposition of all major tasks.
-![PERT diagram](Pictures/PERT.png)
+
+<img width="1580" height="1235" alt="WBS(2)" src="https://github.com/user-attachments/assets/b0075fac-e87c-45ff-821c-8a46ab62b388" />
+
+
+# PERT Diagram
+The project schedule is modeled using a PERT (Program Evaluation and Review Technique) diagram. The PERT diagram defines task dependencies, durations and the overall project flow.
+
+<img width="1141" height="953" alt="PERT" src="https://github.com/user-attachments/assets/f14032a4-c0a4-41e1-86ea-52d5afedc2ac" />
 
 
 # Project Requirements
