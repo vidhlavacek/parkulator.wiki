@@ -11,7 +11,7 @@
 
 
 ## Tara Vidak
-- Designed and implemented Favorites model and functionality
+- Designed and implemented `Favorites` model and functionality
 
 
 # Frontend Development Team
