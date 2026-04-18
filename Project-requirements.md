@@ -132,3 +132,24 @@ Parkulator is intended to be used by people who live in or are visiting Rijeka. 
 **FR-4.3 Manage History**
 - FR-4.3.1 The application allows the user to remove individual entries from their parking history.
 - FR-4.3.2 The application allows the user to clear their entire parking history.
+
+
+## Non-Functional Requirements
+
+
+## External Systems
+
+### ES-1 Backend System
+- The application backend is implemented using Spring Boot.
+- The backend provides REST API endpoints for authentication, parking search, favorites and history management.
+
+### ES-2 Database
+- The application uses PostgreSQL as the primary database.
+- The database stores user accounts, parking data, favorites and parking history.
+
+### ES-3 Frontend Application
+- The mobile application is built using React Native with Expo.
+- The frontend communicates with the backend using REST API calls.
+
+### ES-4 API Testing Tool
+- Postman is used for testing and validating backend API endpoints during development.
