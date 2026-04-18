@@ -43,23 +43,24 @@ Parkulator is intended to be used by people who live in or are visiting Rijeka. 
   - AvailabilityScore - higher when more spots are free 
 
 *FR-1.6.6 Weights*
-- W1 (Distance) = 0.4  
-- W2 (Price) = 0.3  
-- W3 (Availability) = 0.3 
+- `W1` (Distance) = 0.4  
+- `W2` (Price) = 0.3  
+- `W3` (Availability) = 0.3 
 
-##### FR-1.6.7 Score Definitions
-*DistanceScore*
+*FR-1.6.7 Score Definitions*
+
+`DistanceScore`
 - Represents how close the parking lot is to the destination.
 - Calculated from the distance in meters between user location and parking lot.
 - Closer parking = higher score.
 - Value between 0 and 1.
 
-*PriceScore*
+`PriceScore`
 - Represents how expensive the parking is per hour.
 - Lower price = higher score.
 - Value between 0 and 1 based on min/max price in dataset.
 
-*AvailabilityScore*
+`AvailabilityScore`
 - Represents how many free parking spots are available.
 - More available spots = higher score.
 - Based on percentage of free spaces.
