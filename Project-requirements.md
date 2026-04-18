@@ -42,7 +42,7 @@ Parkulator is intended to be used by people who live in or are visiting Rijeka. 
   - PriceScore - higher when cheaper
   - AvailabilityScore - higher when more spots are free 
 
-##### FR-1.6.6 Weights
+*FR-1.6.6 Weights*
 - W1 (Distance) = 0.4  
 - W2 (Price) = 0.3  
 - W3 (Availability) = 0.3 
