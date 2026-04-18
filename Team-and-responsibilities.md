@@ -5,7 +5,7 @@
 - Developed logic for retrieving and processing parking availability data
 
 ## Melita Lulić
-- Designed and implemented parking data model
+- Designed and implemented `Parking` and `User` model
 - Developed parking search and filtering functionality
 - Implemented authentication system with JWT
 
