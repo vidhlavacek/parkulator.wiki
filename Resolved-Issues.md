@@ -17,7 +17,7 @@ To solve these problems, the application separates the data acquisition into two
 
 Both services are used during the initial data import and during periodic refresh operations. During a refresh, the Live Data Service updates real-time attributes (such as current availability) for parkings that support live data, while the Static Data Service provides the corresponding static metadata. Parking facilities for which the Live Data Service cannot produce a consistent representation are handled exclusively through the static JSON documents.
 
-More about the implementation of **Live Data Service** : [Technical documentation](./Tehnical documentation#live-parking-data-service)
+More about the implementation of **Live Data Service** : [Technical documentation](Tehnical%20documentation#live-parking-data-service)
 # Problems in other (non-coding) activities
 
 ### 
