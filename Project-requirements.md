@@ -136,6 +136,21 @@ Parkulator is intended to be used by people who live in or are visiting Rijeka. 
 
 ## Non-Functional Requirements
 
+### NFR-1 Security
+- User passwords must be securely hashed before storage.
+- The application uses JWT tokens for authentication and session management.
+- JWT tokens expire after 1 hour of inactivity.
+
+### NFR-2 Usability
+- The application shall provide a simple and intuitive user interface.
+- Users should be able to find parking within a few interactions.
+
+### NFR-3 Reliability
+- The application ensures that parking data displayed is as up-to-date as possible.
+
+### NFR-4 Compatibility
+- The application will run on both Android and iOS devices using React Native (Expo).
+
 
 ## External Systems
 
