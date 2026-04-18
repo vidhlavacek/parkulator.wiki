@@ -8,11 +8,6 @@ The Parkulator system is built using a client-server architecture.
 The frontend communicates with the backend using HTTP REST requests.  
 The backend processes business logic and interacts with the database.
 
-External services used:
-- OpenStreetMap (map rendering)
-- Nominatim API (geocoding)
-- Expo Location API (GPS location)
-
 # Database Design
 The application uses PostgreSQL as the primary database.
 
