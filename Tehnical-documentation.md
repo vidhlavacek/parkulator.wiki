@@ -88,7 +88,7 @@ API endpoints were tested using Postman.
 
 The **Live Parking Data Service** is used for gathering initial parking facility data and refreshing parking facility data:
 
-###Initial Data Method 
+### Initial Data Method 
 
 The initial data method connects to Rijeka Plus API and gets a JSON response. This is done with `Jackson` Java library. Example of Rijeka Plus parking object:
 ```
