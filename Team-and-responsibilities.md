@@ -26,3 +26,5 @@
 ## Ema Pozderac
 
 ## Anja Vukelić
+-Designed and created 'Login' and 'Registration' screen UI
+-Designed temporary parking lots display in 'Find Pakring'
