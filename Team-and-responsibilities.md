@@ -17,6 +17,11 @@
 # Frontend Development Team
 
 ## Tea Marinić
+- Designed and implemented Profile and EditProfile screens in the frontend
+- Developed username, email, and password update functionality with input validation
+- Integrated frontend with backend REST API using JWT authentication and AsyncStorage
+
+
 
 ## Ema Pozderac
 
