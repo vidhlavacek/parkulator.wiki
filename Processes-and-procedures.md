@@ -23,10 +23,11 @@
 
 * The main branch is called `main`.
 * Direct pushes to `main` are not allowed; all changes must go through pull requests (PRs).
-* There are two long‑lived support branches:
-  * `frontend` – main integration branch for frontend work
-  * `backend` – main integration branch for backend work
-* The `frontend` and `backend` branches are regularly updated from `main` (at least once per week or in the week after).
+>  **Removed**:
+> * There are two long‑lived support branches:
+>    * `frontend` – main integration branch for frontend work
+>    * `backend` – main integration branch for backend work
+> * The `frontend` and `backend` branches are regularly updated from `main` (at least once per week or in the week after).
 
 ### Creating Feature and Bugfix Branches
 
@@ -34,8 +35,9 @@
 * Branches must be linked to a specific issue.
 * Naming convention:
   * For enhancements (features):
-    * `feature/frontend/<short-title>`
-    * `feature/backend/<short-title>`
+    > **Removed**:
+    > * `feature/frontend/<short-title>`
+    > * `feature/backend/<short-title>`
     * `feature/<short-title>-<issueID>` (if it touches both `frontend` and `backend` or is generic)
     * Examples:
       * `feature/frontend/homescreen`
@@ -46,8 +48,8 @@
     * `bug/backend/<short-title>`
     * `bug/<short-title>` (if it touches both `frontend` and `backend` or is generic)
     * Examples:
-      * `bug/frontend/map-crash-41`
-      * `bug/backend/wrong-pricing-32`
+      > * `bug/frontend/map-crash-41`
+      > * `bug/backend/wrong-pricing-32`
       * `bug/login-fails-9`
 
 ### Pull Request Workflow
