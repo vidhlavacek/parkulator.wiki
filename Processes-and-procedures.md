@@ -43,6 +43,8 @@
       * `feature/frontend/homescreen`
       * `feature/backend/parking-api-linking`
       * `feature/authentication`
+  * For improvments which are not features:
+    * `improvment/<short-title>`
   * For bugs:
     * `bug/frontend/<short-title>`
     * `bug/backend/<short-title>`
