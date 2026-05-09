@@ -64,17 +64,41 @@ The system uses JWT (JSON Web Token) authentication.
 Passwords are stored using hashing.
 
 # Parking Ranking Algorithm
-Each parking lot is ranked using a weighted scoring system:
+Each parking lot is ranked using a weighted scoring system to provide better recommendations to users. The final ranking combines price, distance, and availability.
 
 Score (grade) formula:
-Score = (W1 × DistanceScore) + (W2 × PriceScore) + (W3 × AvailabilityScore)
+`Score = (W1 × DistanceScore) + (W2 × PriceScore) + (W3 × AvailabilityScore)`
 
 Weights:
 - Distance = 0.4
 - Price = 0.3
 - Availability = 0.3
 
-All values are normalized between 0 and 1.
+## Availability logic:
+The availability component depends on the type of parking:
+
+1. Closed parking lots
+For closed parking lots, availability is based on official data:
+- number of available spots  
+- total capacity
+
+2. Open parking lots (no official data)
+- availability is estimated using the occupancy estimation algorithm
+- estimated occupancy is converted into availability as:
+`AvailabilityScore = 1 - EstimatedOccupancy`
+
+## Occupancy estimation
+
+Open parking occupancy is estimated using user behavior signals:
+
+- number of users near the parking location  
+- ratio of moving vs stationary users  
+- dwell time (how long users stay in the area)  
+- clicks and navigation actions toward the parking  
+- distance-based weighting (closer users have higher impact)  
+
+The result is normalized using a sigmoid function:
+`EstimatedOccupancy ∈ [0, 1]`
 
 # Testing
 API endpoints were tested using Postman.
