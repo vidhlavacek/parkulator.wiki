@@ -70,9 +70,9 @@ Score (grade) formula:
 `Score = (W1 × DistanceScore) + (W2 × PriceScore) + (W3 × AvailabilityScore)`
 
 Weights:
-- Distance = 0.4
-- Price = 0.3
-- Availability = 0.3
+- Distance = 0.45
+- Price = 0.35
+- Availability = 0.2
 
 ## Availability logic:
 The availability component depends on the type of parking:
