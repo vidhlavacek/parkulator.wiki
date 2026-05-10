@@ -96,7 +96,8 @@ Implementation available in: `src/main/java/hr/parkulator/parkulator_backend/ser
 Searching for parking is done by sending a request containing latitude and longitude coordinates to the server. The server then gathers parking lots within a desired radius from the database. Gathered parking lots are then put through the weighted ranking algorithm and returned to the client.
 
 UML Sequence diagram:
-<img width="1283" height="516" alt="UML SEQUENCE" src="https://github.com/user-attachments/assets/91272d25-5571-4a9b-a36d-2c6bd85d3214" />
+<img width="1337" height="532" alt="uml" src="https://github.com/user-attachments/assets/cc9bb051-c145-411b-9197-70d2bdafd3a1" />
+
 
 
 ## Parking filter by radius
