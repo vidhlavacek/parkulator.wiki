@@ -107,3 +107,11 @@ UML Sequence diagram:
 ## Weighted ranking algoritham
 
 ... 
+
+## Parking occupancy estimation
+
+...
+
+## Parking occupancy statistic data
+
+...
