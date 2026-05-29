@@ -18,6 +18,18 @@ To solve these problems, the application separates the data acquisition into two
 Both services are used during the initial data import and during periodic refresh operations. During a refresh, the Live Data Service updates real-time attributes (such as current availability) for parkings that support live data, while the Static Data Service provides the corresponding static metadata. Parking facilities for which the Live Data Service cannot produce a consistent representation are handled exclusively through the static JSON documents.
 
 More about the implementation of **Live Data Service** : [Technical documentation](Technical%20documentation#live-parking-data-service)
+
+### Parking estimation
+
+One of the main design challenges in this project was deciding how parking occupancy should actually be estimated in practice. Since most parking lots do not provide live occupancy counters, the system had to rely on indirect signals instead of explicit ground-truth data. The question was not only how to detect whether a user was near a parking lot, but how to do it in a way that is technically realistic, reasonably accurate, and lightweight enough for a mobile application.
+
+A purely real-time model was considered too noisy and too expensive for this use case. Constantly streaming location updates would produce a large amount of low-value data, introduce unnecessary battery usage on the client side, and still not guarantee that the backend could reliably distinguish actual parking behavior from ordinary traffic movement. A single GPS point is usually not enough to infer intent, so the system needed a model based on short movement patterns rather than isolated positions. 
+
+The final solution was to split the problem into two simple layers. The frontend periodically collects a small movement sample made of two location readings, together with timestamps and accuracy, and sends that compact sample to the backend instead of streaming continuous telemetry. The backend then validates the sample, links it to the most likely parking, and stores only the processed result as a movement log. 
+
+Occupancy estimation itself is handled separately through a scheduled backend process. Instead of reacting immediately to every incoming sample, the scheduler periodically reads recent logs from a defined time window and updates parking occupancy scores step by step. This makes the model easier to control, easier to explain, and much more suitable for gradual improvement, because ingestion and estimation are treated as two distinct responsibilities rather than one overloaded real-time pipeline. 
+
+This approach gave the project a practical balance between simplicity and usefulness. The frontend remains lightweight, the backend receives only condensed movement data, and the occupancy model can evolve over time without changing the whole communication flow. In other words, the chosen architecture does not try to simulate perfect live tracking, but builds a stable estimation layer from periodic user movement signals. [cite:13][cite:16][cite:41]
 # Problems in other (non-coding) activities
 
 ### 
