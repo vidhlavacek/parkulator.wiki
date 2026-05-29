@@ -32,4 +32,8 @@ Occupancy estimation itself is handled separately through a scheduled backend pr
 This approach gave the project a practical balance between simplicity and usefulness. The frontend remains lightweight, the backend receives only condensed movement data, and the occupancy model can evolve over time without changing the whole communication flow. In other words, the chosen architecture does not try to simulate perfect live tracking, but builds a stable estimation layer from periodic user movement signals. [cite:13][cite:16][cite:41]
 # Problems in other (non-coding) activities
 
-### 
+### Organization
+
+At the beginning of the project, a significant part of the effort went into organization rather than pure coding. The team needed time to agree on how to use Git and GitHub in practice: which branching model to follow, how to name branches, when to open pull requests, and how to handle code reviews and merge conflicts. These things were not fully clear on day one, especially while everyone was still getting used to the tech stack and the project domain.
+
+Because of that, progress was not always visible in the repository: some features stayed on local branches for too long, different solutions to the same problem appeared in parallel, and documentation often lagged behind the code. As the project moved forward, the team gradually established a shared workflow for issues, branches, and pull requests, and started treating the repository as the single source of truth. Once that discipline was in place, collaboration between backend, frontend, and documentation became more predictable, and coordination problems started to decrease.
