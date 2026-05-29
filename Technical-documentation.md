@@ -1,3 +1,11 @@
+# Architecture
+
+Parkulator follows a client-server architecture with a mobile frontend and a backend service layer connected through HTTP communication. The frontend is built with Expo and React Native and is responsible for the user-facing part of the system, such as destination input, parking search, map display, and collecting location samples from the device. These samples are then sent to the backend through defined API endpoints, using the agreed request format.
+
+The backend is built with Spring Boot and acts as the main processing layer of the system. Its responsibilities include loading parking data from external and static sources, exposing API endpoints for the mobile application, validating and storing telemetry logs, and running scheduled background processes such as parking occupancy estimation. Persistence is handled through the database layer, while the service layer contains the main business logic of the application. 
+
+The connection between frontend and backend is intentionally simple: the frontend collects data and requests functionality, while the backend performs the actual processing and returns structured results. In the occupancy estimation flow, the frontend only sends short movement samples, while the backend filters them, links them to a likely parking, stores them as logs, and later uses those logs in a separate scheduled estimation process. This separation keeps the frontend lightweight and moves the more complex logic into the backend, where it is easier to maintain and extend.
+
 # Data gathering
 
 Data gathering is done in two parts: static data and live data. Static data is gathered from a manually written JSON file, and live data is gathered from the Rijeka Plus API. Data is also periodically refreshed to ensure accuracy.
@@ -85,11 +93,11 @@ Implementation available in: `src/main/java/hr/parkulator/parkulator_backend/ser
 
 ## Static Parking Data Service
 
-`StaticParkingDataService` is used to load manually prepared parking data from local JSON files bundled with the backend. Its role is to provide the initial static parking dataset and a separate refresh dataset that can later be used to update existing parking records. [cite:41]
+`StaticParkingDataService` is used to load manually prepared parking data from local JSON files bundled with the backend. Its role is to provide the initial static parking dataset and a separate refresh dataset that can later be used to update existing parking records.
 
-The service reads `parkings.json` for the initial import and `parkingsUpdate.json` for later refresh operations. In both cases, each JSON entry is mapped into a DTO object, so the rest of the application works with structured Java objects instead of raw JSON. [cite:41]
+The service reads `parkings.json` for the initial import and `parkingsUpdate.json` for later refresh operations. In both cases, each JSON entry is mapped into a DTO object, so the rest of the application works with structured Java objects instead of raw JSON.
 
-While reading the data, the service also creates a `sourceKey` for every parking entry by combining `externalId`, `name`, and `address` into one normalized string. This key is used as a stable identifier that helps match records consistently across static and live data sources. If a file cannot be opened or parsed, the service simply returns an empty list and logs the failure instead of breaking the whole process. [cite:41]
+While reading the data, the service also creates a `sourceKey` for every parking entry by combining `externalId`, `name`, and `address` into one normalized string. This key is used as a stable identifier that helps match records consistently across static and live data sources. If a file cannot be opened or parsed, the service simply returns an empty list and logs the failure instead of breaking the whole process. 
 
 Code implementation reference:
 `[StaticParkingDataService](../src/main/java/hr/parkulator/parkulator_backend/services/DataServices/StaticParkingDataService.java)`
