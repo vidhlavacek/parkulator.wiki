@@ -110,7 +110,67 @@ UML Sequence diagram:
 
 ## Parking occupancy estimation
 
+Some parking lots provide live occupancy data, while others do not expose any information about how full they are. Parking lots without live data are marked in the system with the `isLive` field set to `false`. For these parkings, the system estimates occupancy based on user location data, in a three-step process:
+
+1. The frontend application periodically sends a pair of user location coordinates together with timestamps and a single accuracy value.
+
+2. The backend application receives these logs, validates them, and stores only the records that are considered relevant.
+
+3. The estimation logic runs periodically, loads the relevant logs from the database, and calculates a score that adjusts the currently stored parking occupancy score for each affected parking lot.
+
+### Frontend Location Tracking
 ...
+
+### Location log service
+
+`LocationLogService` first validates every incoming movement sample and immediately discards the ones that are clearly not usable. The basic criteria are that the second timestamp must be after the first, the time difference between the two points must stay within a short allowed interval, the reported GPS accuracy must be below the configured limit, and both points must lie inside the supported Rijeka area. Samples that fail any of these checks are ignored and never stored.
+
+For the remaining logs, the service determines the most likely parking by checking parkings within a fixed radius around the second location point and assigning each candidate a combined score. This score is based mainly on two factors: how close the parking is to the user and how well the user’s movement direction aligns with the direction towards that parking. Conceptually, the selection works like `combinedScore = 0.7 * distanceScore + 0.3 * headingScore`, and the parking with the highest score is chosen as the best match for that log. 
+
+After the best parking is selected, the service calculates `parkingLikelihood`, a value between `0` and `1` that expresses how strongly the movement sample appears to be related to that parking. This value combines proximity, speed, and heading into a single weighted result, so a user who is closer, slower, and moving more directly towards the parking receives a higher likelihood than someone simply passing by. The processed log is then saved and later used by the occupancy estimation layer. 
+
+<img width="962" height="643" alt="fr na back log" src="https://github.com/user-attachments/assets/62d65f6c-319b-4f4c-be7c-dedca4c42270" />
+
+Code implementation reference: 
+`[LocationLogService](../src/main/java/hr/parkulator/parkulator_backend/services/Telemetry/LocationLogService.java)` [web:78][web:88]
+
+### Parking capacity estimation service
+`ParkingCapacityEstimationService` is responsible for periodically updating the estimated occupancy of parking lots that do not have live occupancy data available. Instead of calculating occupancy immediately when a new log arrives, the service works in the background and processes recently stored movement logs in fixed time intervals.
+
+The service runs every 5 minutes and looks at logs collected during the previous 5-minute window. If there are no relevant logs in that period, the estimation run simply ends without making any changes.
+
+Each log already contains the parking that was previously identified as the most likely parking related to that movement event. Because of that, the service does not search through all parking lots during estimation. It simply takes the parking linked to the log and applies the effect of that log to that parking's current estimated score.
+
+Only logs that contain the required estimation data are used. Logs are ignored if they are not linked to a parking, if the linked parking already has live occupancy data, or if important fields such as movement category or parking likelihood are missing.
+
+The main idea of the estimation is simple: every processed log slightly increases or decreases the current parking score. The size and direction of that change depend on two things: the movement category assigned to the log and the confidence of that log, stored as `parkingLikelihood`.
+
+Conceptually, the score update can be described as:
+
+$$
+updatedScore = currentScore + (categoryImpact \cdot parkingLikelihood)
+$$
+
+This means that the movement category determines whether the score should go up or down, while `parkingLikelihood` determines how strongly that movement should affect the result.
+
+After that, the updated value is limited to the valid range:
+
+$$
+0.0 \leq score \leq 1.0
+$$
+
+This keeps the internal score stable and prevents invalid values from being stored.
+
+Once the score is updated, it is mapped to a simpler occupancy status. In the current version, lower scores represent parking lots that are more likely to be empty, middle values represent moderate occupancy, and higher values represent parking lots that are more likely to be full.
+
+This gives the system two useful representations at the same time: a numeric score that can later be used for ranking and internal logic, and a simpler occupancy category that is easier to display or use in filtering.
+
+In short, the service follows a straightforward flow: it periodically loads recent logs, reads the parking linked to each log, calculates the impact of that log on the parking score, updates the score, converts it to an occupancy category, and stores the result back in the database.
+
+<img width="524" height="653" alt="estimacija" src="https://github.com/user-attachments/assets/71fbc393-285b-4ed6-853d-d3a6e933d6e7" />
+
+Code implementation reference: 
+`[ParkingCapacityEstimationService](../src/main/java/hr/parkulator/parkulator_backend/services/Telemetry/ParkingCapacityEstimationService.java)`
 
 ## Parking occupancy statistic data
 
