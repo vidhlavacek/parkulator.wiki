@@ -85,11 +85,25 @@ Implementation available in: `src/main/java/hr/parkulator/parkulator_backend/ser
 
 ## Static Parking Data Service
 
-...
+`StaticParkingDataService` is used to load manually prepared parking data from local JSON files bundled with the backend. Its role is to provide the initial static parking dataset and a separate refresh dataset that can later be used to update existing parking records. [cite:41]
+
+The service reads `parkings.json` for the initial import and `parkingsUpdate.json` for later refresh operations. In both cases, each JSON entry is mapped into a DTO object, so the rest of the application works with structured Java objects instead of raw JSON. [cite:41]
+
+While reading the data, the service also creates a `sourceKey` for every parking entry by combining `externalId`, `name`, and `address` into one normalized string. This key is used as a stable identifier that helps match records consistently across static and live data sources. If a file cannot be opened or parsed, the service simply returns an empty list and logs the failure instead of breaking the whole process. [cite:41]
+
+Code implementation reference:
+`[StaticParkingDataService](../src/main/java/hr/parkulator/parkulator_backend/services/DataServices/StaticParkingDataService.java)`
 
 ## Parking Location Data Service
 
-...
+`ParkingLocationDataService` is used to resolve a parking lot’s geographic coordinates from its name and address by calling the Nominatim API. Its purpose is not occupancy estimation, but enriching parking records with latitude and longitude so they can later be used by other parts of the system.
+
+Before sending the request, the service builds a search query from the available parking name and address. Because the source data is not always consistent, the query is adjusted depending on what is available: if the name is missing or too generic, the address is used; if the address is missing, the name is used; otherwise both are combined. The address can also be cleaned first by removing prefixes such as street or parking labels so the final query is more likely to match a real location.
+
+The prepared query is then sent to the Nominatim search endpoint, limited to a single result and restricted to Croatia. If a result is returned, the service extracts latitude and longitude and wraps them into a `ParkingLocationDTO`. If no usable result is found or an error occurs during the request or parsing, the service returns `null` and logs the failure instead of stopping the whole flow. 
+
+Code implementation reference:  
+`[ParkingLocationDataService](../src/main/java/hr/parkulator/parkulator_backend/services/DataServices/ParkingLocationDataService.java)`
 
 # Parking Search
 
