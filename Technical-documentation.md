@@ -122,13 +122,85 @@ UML Sequence diagram:
 
 
 
-## Parking filter by radius
+## Parking filtering logic
+The method `getFilteredParkings(...)` handles the main parking search flow. It supports filtering by **type**, **maximum distance**, and **maximum price**, based on the user’s location.
 
-...
+### 1. Input validation
+- Checks that latitude and longitude are provided and valid.
+- If provided, ensures that `maxDistance` and `maxPrice` are not negative.
 
-## Weighted ranking algoritham
+### 2. Initial filtering (type, distance)
+- If `maxDistance` is not provided:
+  - Returns all parkings or filters only by `type` if specified.
 
-... 
+- If `maxDistance` is provided:
+  - A radius-based search is performed starting from the user given value.
+  - If no parkings are found, the radius is gradually increased (by 0.1 km steps) up to a maximum of 20 km.
+  - This ensures that the user still gets results even if there are no parkings in the exact requested radius.
+  - The system also returns a flag to inform the user if radius expansion was needed.
+
+### 3. Price filtering
+- If `maxPrice` is provided, filtering is done on the DTO level
+- Only parkings with `price <= maxPrice` are returned
+
+#### 3.1 Mapping to DTO
+- Parking entities are converted into `ParkingDTO`
+- The current price is calculated using `ParkingPrice` rules
+
+- If no pricing rule exists in the database:
+  - price is set to `0.0`
+  - a message is added (e.g. “No pricing information available”)
+
+- If no valid pricing rule exists for the current time or day:
+  - we cannot determine whether the parking is open and free or closed
+  - a message is shown (e.g. “No pricing information available. Parking may be free or closed.”)
+
+#### 3.2 Price handling
+- Each parking has a list of `ParkingPrice` rules
+- Each rule depends on:
+  - day of the week
+  - time range (opening/closing hours)
+The current price of a parking is calculated dynamically during mapping to DTO.
+
+### Scoring
+After filtering, the remaining parkings are passed to the scoring service where we have a weighted ranking algorithm for ranking.
+
+## Weighted ranking algorithm
+The goal is to convert different metrics into a single comparable score so that the best parking options appear first.
+
+### 1. Feature extraction
+For each parking, the following values are collected:
+- Price
+- Distance of the parking from user (calculated using the Haversine formula)
+- Availability (live data or estimated occupancy)
+
+### 2. Normalization
+Since price, distance and availability have different scales, they are normalized relative to the maximum value in the current result set:
+- Price is normalized against max price
+- Distance is normalized against max distance
+- Availability is normalized against max availability
+
+This ensures all values are in a **0–1 range**, making them comparable.
+
+### 3. Score transformation
+After normalization, values are transformed so that:
+- Lower price = better score (`1 - normalizedPrice`)
+- Lower distance = better score (`1 - normalizedDistance`)
+- Higher availability = better score
+
+### 4. Weighted scoring
+Each factor is assigned a weight:
+- Price: `0.25`
+- Distance: `0.45`
+- Availability: `0.30`
+
+The final score is calculated as a weighted sum of these components.
+If no valid pricing rule exists for the current time or day, the price component is excluded and only distance and availability are used.
+
+### 5. Final ranking
+- Each parking receives a final score (scaled to 0–5)
+- Results are sorted in descending order
+- Higher score = better recommendation for the user
 
 ## Parking occupancy estimation
 
