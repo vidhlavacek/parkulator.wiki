@@ -64,3 +64,30 @@ As a result, price is a runtime-derived value and cannot be evaluated at the ent
 
 Live Memory:
 <img width="1378" height="861" alt="image" src="https://github.com/user-attachments/assets/59852461-4bd5-4752-930c-2a216bbe8334" />
+
+
+### The largest memory consumers:
+- `byte[]`
+- `String`
+- `Object[]`
+- DTOs and collections created during filtering and mapping
+
+#### Multiple List Copies
+`getFilteredParkings()` creates multiple intermediate collections:
+
+- Entities to DTOs
+- DTOs to filtered DTOs
+- DTOs to scored DTOs
+
+Each step allocates new lists and array structures.
+
+#### Radius Expansion Loop
+The radius-expansion logic repeatedly increases search radius and executes multiple SQL queries.
+This can result in dozens queries per request, each producing:
+- new entity graphs
+- new DTO objects
+- additional collections
+
+### Optimizations
+- using stream filtering instead of manually building new lists
+- using JPA Projections instead of DTO Mapping
