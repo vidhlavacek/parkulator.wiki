@@ -67,12 +67,16 @@ Passwords are stored using hashing.
 Each parking lot is ranked using a weighted scoring system to provide better recommendations to users. The final ranking combines price, distance, and availability.
 
 Score (grade) formula:
+- If current pricing information is available:
 `Score = (W1 × DistanceScore) + (W2 × PriceScore) + (W3 × AvailabilityScore)`
 
+- If pricing information is not available:
+`Score = (W1 × DistanceScore) + (W3 × AvailabilityScore)`
+
 Weights:
-- Distance = 0.45
-- Price = 0.35
-- Availability = 0.2
+- W1 = Distance = 0.45
+- W2 = Price = 0.25
+- W3 = Availability = 0.3
 
 ## Availability logic:
 The availability component depends on the type of parking:
@@ -84,8 +88,6 @@ For closed parking lots, availability is based on official data:
 
 2. Open parking lots (no official data)
 - availability is estimated using the occupancy estimation algorithm
-- estimated occupancy is converted into availability as:
-`AvailabilityScore = 1 - EstimatedOccupancy`
 
 ## Occupancy estimation
 
