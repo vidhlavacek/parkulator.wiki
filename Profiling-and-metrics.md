@@ -2,15 +2,6 @@
 
 ## CPU profiling
 
-Hot Spots:
-<img width="1648" height="336" alt="image" src="https://github.com/user-attachments/assets/d4581749-499c-48d4-b653-02b347321a8a" />
-
-
-Call Tree:
-
-
-<img width="655" height="724" alt="image" src="https://github.com/user-attachments/assets/15c3dba5-4663-4648-9fbb-4e6162586469" />
-
 ### Performance Analysis
 Profiling (data from Hot Spots and Call Tree) shows that execution time is mainly spent on:
 - `ParkingService.getFilteredParkings()`
@@ -40,15 +31,27 @@ As a result, a single request can trigger multiple SQL queries in a row, which i
 
 ### Optimization
 - reducing SQL query count by optimizing the radius expansion strategy
-     - increasing the step size between iterations or applying exponential radius growth instead of linear increments
+     - applying exponential radius growth instead of linear increments
 - skip JWT processing for public endpoints earlier in the filter
 - avoid repeated JWT parsing (reuse parsed claims)
 
+### Hot Spots:
+#### Before optimization:
+<img width="1648" height="336" alt="image" src="https://github.com/user-attachments/assets/d4581749-499c-48d4-b653-02b347321a8a" />
+
+#### After optimization:
+<img width="1515" height="463" alt="image" src="https://github.com/user-attachments/assets/309a22cf-bcf0-4a95-bf8d-c1493b681916" />
+
+### Call Tree:
+#### Before optimization:
+<img width="655" height="282" alt="Screenshot 2026-05-30 222232" src="https://github.com/user-attachments/assets/9947c70a-dc8f-4fd4-b1b1-de20e60f1373" />
+
+#### After optimization:
+<img width="1019" height="315" alt="image" src="https://github.com/user-attachments/assets/80289824-e408-4a88-bff6-248490a4f178" />
+
+
+
 ## Memory profiling
-
-Live Memory:
-<img width="1378" height="861" alt="image" src="https://github.com/user-attachments/assets/59852461-4bd5-4752-930c-2a216bbe8334" />
-
 
 ### The largest memory consumers:
 - `byte[]`
@@ -71,6 +74,12 @@ This can result in dozens queries per request, each producing:
 - new DTO objects
 - additional collections
 
-### Optimizations
+### Optimization
 - using stream filtering instead of manually building new lists
-- using JPA Projections instead of DTO Mapping
+
+### Live memory - all objects
+#### Before optimization:
+<img width="1378" height="861" alt="image" src="https://github.com/user-attachments/assets/59852461-4bd5-4752-930c-2a216bbe8334" />
+
+#### After optimization:
+<img width="1373" height="666" alt="Screenshot 2026-05-30 235339" src="https://github.com/user-attachments/assets/46a64b9b-077e-4633-ac79-58440e2b3d65" />
