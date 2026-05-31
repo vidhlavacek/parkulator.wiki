@@ -130,9 +130,9 @@ In our case, several DTO classes are intentionally used to separate API contract
 
 
 ### Unutilized Abstraction
-
-SecurityConfig | Unutilized   Abstraction
+Type Name | Code Smell
 -- | --
+SecurityConfig | Unutilized   Abstraction
 AuthController | Unutilized   Abstraction
 FavoriteController | Unutilized Abstraction
 LocationController | Unutilized   Abstraction
@@ -155,8 +155,9 @@ Because these classes are essential entry points, configuration components, and 
 
 ### Complex Conditional
 
-getParkingLocation | Complex Conditional
+Type Name | Code Smell
 -- | --
+getParkingLocation | Complex Conditional
 getCurrentPrice | Complex Conditional
 calculateDistance | Complex   Conditional
 categorize | Complex Conditional
@@ -166,6 +167,176 @@ estimateParkingCapacity | Complex   Conditional
 
 Complex Conditional is an implementation smell that occurs when a conditional statement becomes overly complicated, for example due to deeply nested if/else blocks, long boolean expressions with many logical operators, or large switch statements. Such conditionals are hard to read, reason about, and test, and they are prone to errors when new cases are added or existing ones are modified. Typical refactorings include extracting parts of the condition into well-named methods, introducing guard clauses, or replacing complex branching with polymorphism or strategy objects where appropriate.
 
+All identified conditional blocks in these functions are relatively simple and primarily perform straightforward validations, so there is currently no need to refactor them.
+The complex conditional in getCurrentPrice is justified by the underlying business rules, while the conditions in calculateDistance, categorize, and estimateParkingCapacity are simple guards and unlikely edge cases that are not expected to occur in normal operation.
+
+### Complex Method 
+
+Type Name | Code Smell
+-- | --
+refreshRijekaPlusData | Complex   Method
+mapParkingPrice | Complex   Method
+addressSplitter | Complex Method
+getCurrentPrice | Complex   Method
+getFilteredParkings | Complex Method
+
+A complex method is a function that contains many steps or decisions, making it harder to understand, test, or modify. Typical indicators are a long body, many branches, or high cyclomatic complexity.
+
+In this case, `refreshRijekaPlusData` has already been refactored and must keep its current level of complexity due to Rijeka Plus API issues, which are described in the Resolved Issues section of the wiki. `mapParkingPrice` and `getCurrentPrice`, as mentioned above, do not require refactoring, as their complexity is inherent to their business functionality. `addressSplitter` is a string parser that also needs to remain complex because of Rijeka Plus API inconsistencies. Finally, `getFilteredParkings` performs many validations, which is why Designite reports it as complex; refactoring these checks into a separate validator would only move (not reduce) the complexity.
+
+### Long parameter list
+
+Method Name | Code Smell
+-- | --
+getParkings | Long   Parameter List
+createParkingDataDTO | Long Parameter List
+getFilteredParkings | Long   Parameter List
+calculateSpeedKmh | Long Parameter List
+
+These issues have been resolved where possible. `createParkingDataDTO` and `calculateSpeedKmh` have already been refactored. `getParkings` is a GET endpoint and mapping method, and we decided not to introduce a dedicated DTO yet, since this part of the system is still in active development and will likely change. The same reasoning applies to `getFilteredParkings`, which follows the same pattern as getParkings (called by the controller).
+
+### Long statements and Magic Numbers
+
+Long statements and magic numbers identified in the code are expected at this stage, as the project is still in active development and the implementation is evolving. Long statements are currently tolerated because the focus is on delivering and stabilizing core functionality, but they are planned to be refactored into smaller, more readable parts in future iterations. Magic numbers, which in our case are mostly weights, thresholds, and similar configuration values, still need to be extracted and standardized; these will be cleaned up and moved to named constants or configuration once the underlying logic is more stable.
+
+Method Name | Code Smell
+-- | --
+securityFilterChain | Long   Statement
+userDetailsService | Long Statement
+userDetailsService | Long   Statement
+handleBadRequest | Long Statement
+handleValidation | Long   Statement
+handleValidation | Long Statement
+handleUnauthorized | Long   Statement
+handleNotFound | Long Statement
+handleConflict | Long   Statement
+handleGeneral | Long Statement
+doFilterInternal | Long   Statement
+register | Long Statement
+register | Long   Statement
+login | Long Statement
+login | Long   Statement
+mapToDTO | Long Statement
+generateToken | Long   Statement
+getEveryUser | Long Statement
+getUserById | Long   Statement
+getUserByEmail | Long Statement
+updateUsername | Long   Statement
+updateEmail | Long Statement
+updatePassword | Long   Statement
+getRijekaPlusJSON | Long Statement
+refreshRijekaPlusData | Long   Statement
+getInitialRijekaPlusData | Long Statement
+getInitialRijekaPlusData | Long   Statement
+mapParkingPrice | Long Statement
+mapParkingPrice | Long   Statement
+mapParkingPrice | Long Statement
+mapParkingPrice | Long   Statement
+mapParkingPrice | Long Statement
+saveRefreshData | Long   Statement
+saveStaticRefreshData | Long Statement
+ParkingLocationDataService | Long   Statement
+getParkingLocation | Long Statement
+getParkingLocation | Long   Statement
+getCurrentPrice | Long Statement
+getCurrentPrice | Long   Statement
+calculateDistance | Long Statement
+getParkingById | Long   Statement
+getParkingByName | Long Statement
+getParkingByAddress | Long   Statement
+isInRijekaScope | Long Statement
+calculateDistanceMeters | Long   Statement
+filterLocationData | Long Statement
+filterLocationData | Long   Statement
+filterLocationData | Long Statement
+filterLocationData | Long   Statement
+filterLocationData | Long Statement
+filterLocationData | Long   Statement
+calculateOccupiedParking | Long Statement
+calculateOccupiedParking | Long   Statement
+calculateParkingLikelihood | Long Statement
+calculateParkingLikelihood | Long   Statement
+isRelevantLocationData | Long Statement
+isRelevantLocationData | Long   Statement
+estimateParkingCapacity | Long Statement
+doFilterInternal | Magic   Number
+generateToken | Magic Number
+generateToken | Magic   Number
+generateToken | Magic Number
+mapParkingPrice | Magic   Number
+mapParkingPrice | Magic Number
+mapParkingPrice | Magic   Number
+saveRefreshData | Magic Number
+saveParkingLocationData | Magic   Number
+getCurrentPrice | Magic Number
+getCurrentPrice | Magic   Number
+calculateScore | Magic Number
+calculateScore | Magic   Number
+calculateScore | Magic Number
+calculateScore | Magic   Number
+calculateScore | Magic Number
+calculateScore | Magic   Number
+estimateOccupancy | Magic Number
+estimateOccupancy | Magic   Number
+estimateOccupancy | Magic Number
+calculateDistance | Magic   Number
+calculateDistance | Magic Number
+calculateDistance | Magic   Number
+calculateDistance | Magic Number
+calculateDistance | Magic   Number
+calculateDistance | Magic Number
+getFilteredParkings | Magic   Number
+getFilteredParkings | Magic Number
+getFilteredParkings | Magic   Number
+getFilteredParkings | Magic Number
+validateCoordinates | Magic   Number
+validateCoordinates | Magic Number
+validateCoordinates | Magic   Number
+validateCoordinates | Magic Number
+calculateDistanceMeters | Magic   Number
+calculateDistanceMeters | Magic Number
+calculateDistanceMeters | Magic   Number
+calculateDistanceMeters | Magic Number
+calculateDistanceMeters | Magic   Number
+calculateHeading | Magic Number
+calculateHeading | Magic   Number
+calculateHeading | Magic Number
+calculateSpeedKmh | Magic   Number
+calculateOccupiedParking | Magic Number
+calculateOccupiedParking | Magic   Number
+calculateOccupiedParking | Magic Number
+calculateOccupiedParking | Magic   Number
+calculateParkingLikelihood | Magic Number
+calculateParkingLikelihood | Magic   Number
+calculateParkingLikelihood | Magic Number
+calculateParkingLikelihood | Magic   Number
+calculateParkingLikelihood | Magic Number
+calculateParkingLikelihood | Magic   Number
+calculateParkingLikelihood | Magic Number
+calculateParkingLikelihood | Magic   Number
+calculateParkingLikelihood | Magic Number
+calculateParkingLikelihood | Magic   Number
+calculateParkingLikelihood | Magic Number
+calculateAngleDifference | Magic   Number
+calculateAngleDifference | Magic Number
+categorize | Magic   Number
+categorize | Magic Number
+categorize | Magic   Number
+categorize | Magic Number
+categorize | Magic   Number
+categorize | Magic Number
+categorize | Magic   Number
+categorize | Magic Number
+categorize | Magic   Number
+categorize | Magic Number
+categorize | Magic   Number
+isRelevantLocationData | Magic Number
+isRelevantLocationData | Magic   Number
+isRelevantLocationData | Magic Number
+estimateParkingCapacity | Magic   Number
+estimateParkingCapacity | Magic Number
+mapScoreToStatus | Magic   Number
+mapScoreToStatus | Magic Number
 
 
-I
+
