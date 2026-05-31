@@ -49,6 +49,7 @@ As a result, a single request can trigger multiple SQL queries in a row, which i
 #### After optimization:
 <img width="1019" height="315" alt="image" src="https://github.com/user-attachments/assets/80289824-e408-4a88-bff6-248490a4f178" />
 
+-After optimization, execution time was reduced by ~50% (from 127 ms to 63 ms) due to fewer database queries and improved JWT processing efficiency.
 
 
 ## Memory profiling
@@ -83,3 +84,5 @@ This can result in dozens queries per request, each producing:
 
 #### After optimization:
 <img width="1373" height="666" alt="Screenshot 2026-05-30 235339" src="https://github.com/user-attachments/assets/46a64b9b-077e-4633-ac79-58440e2b3d65" />
+
+- The optimization reduced the overall number of object allocations and collections by minimizing the creation of objects such as byte[], String and Object[].
