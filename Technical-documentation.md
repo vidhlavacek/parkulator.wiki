@@ -213,7 +213,8 @@ Some parking lots provide live occupancy data, while others do not expose any in
 3. The estimation logic runs periodically, loads the relevant logs from the database, and calculates a score that adjusts the currently stored parking occupancy score for each affected parking lot.
 
 ### Frontend Location Tracking
-...
+
+Frontend location tracking is implemented by periodically sending the user’s location from the mobile app to the backend. The app uses React Native’s location APIs together with Axios to retrieve the current coordinates and post them on a fixed interval. Each new location is stored (e.g. via AsyncStorage) so that the last two locations are kept, allowing us to send consecutive records (previous and current position) for further processing on the server side.
 
 ### Location log service
 
