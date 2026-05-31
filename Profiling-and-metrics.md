@@ -49,7 +49,7 @@ As a result, a single request can trigger multiple SQL queries in a row, which i
 #### After optimization:
 <img width="1019" height="315" alt="image" src="https://github.com/user-attachments/assets/80289824-e408-4a88-bff6-248490a4f178" />
 
--After optimization, execution time was reduced by ~50% (from 127 ms to 63 ms) due to fewer database queries and improved JWT processing efficiency.
+- After optimization, execution time was reduced by ~50% (from 127 ms to 63 ms) due to fewer database queries and improved JWT processing efficiency.
 
 
 ## Memory profiling
